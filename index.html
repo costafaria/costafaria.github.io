@@ -281,6 +281,11 @@ dialog.ficha[open]::backdrop{animation:some .35s ease}
 .ficha-acoes .btn{flex:1 1 200px}
 .fechar{position:absolute;right:14px;top:14px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid var(--linha-clara);background:rgba(251,248,243,.92);font-size:1.25rem;line-height:1;display:grid;place-items:center;transition:background .2s,transform .3s var(--ease)}
 .fechar:hover{background:#fff;transform:rotate(90deg)}
+@media(min-width:761px){
+  dialog.ficha{height:min(88vh,560px)}
+  .ficha-in{height:100%;max-height:none;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+  .ficha-foto{min-height:0;height:100%;overflow:hidden}
+}
 @media(max-width:760px){
   dialog.ficha{width:100%;max-width:100%;margin:auto 0 0;max-height:92vh;max-height:92dvh;border-radius:18px 18px 0 0}
   dialog.ficha[open]{animation:sobe-m .45s var(--ease)}
@@ -310,6 +315,7 @@ dialog.ficha[open]::backdrop{animation:some .35s ease}
 .ficha-foto.clara .gal-n{background:rgba(14,32,24,.88)}
 .ficha-foto.inteira{background:var(--noite)}
 .ficha-foto.inteira img.f{object-fit:contain}
+.ficha-foto.inteira.clara img.f{object-fit:cover}
 .ficha-foto.inteira::after{display:none}
 .ficha-foto.inteira .lg{display:none}
 .pdfs{display:grid;gap:8px}
@@ -539,8 +545,8 @@ dialog.ficha[open]::backdrop{animation:some .35s ease}
 
   var FABRICAS=[
     {id:'fgv',nome:'FGVTN',cat:'Ferragens',cats:['Ferragens'],logo:'cf-logo-fgv.svg',lw:'50%',site:'https://fgvtn.com.br',
-     desc:'Corrediças, dobradiças de embutir, gavetas metálicas Cervino, acessórios Liv para cozinha, sistemas deslizantes e parafusos TN.',
-     prod:['Dobradiças Click, inclusive inox TN','Corrediças telescópicas e ocultas','Gavetas metálicas Cervino e AvantBox','Lixeiras embutidas Liv','Articulador Slow Multi','Linha Aero para portas basculantes','Acessórios Liv para cozinha','Sistemas deslizantes SDS 800 e SD para porta de passagem','Parafusos TN'],
+     desc:'Ferragens para móveis: dobradiças, corrediças, gavetas metálicas, sistemas deslizantes, aeros, lixeiras e parafusos.',
+     prod:['Dobradiças','Corrediças','Gavetas metálicas','Sistemas deslizantes','Aeros','Articuladores','Lixeiras','Acessórios para cozinha','Parafusos'],
      chaves:'ferragem ferragens fgv tn ten aeroflex aeromax aeroplus avantbox unihide sds 800 sd 810 820 slowpass slowhide porta de passagem corredica telescopica dobradica gaveta cervino liv lixeira porta-tempero canto articulado deslizante porta de correr parafuso chipboard fixacao',
      foto:'cf-foto-fgv.jpg',alt:'Gaveta metálica Cervino instalada em módulo de cozinha',
      inteira:true,clara:true,legenda:true,fotos:[['cf-fgv-01.jpg','Gaveta Cervino'],['cf-fgv-02.jpg','Dobradiça TN Click Slow Inox'],['cf-fgv-03.jpg','Gaveta metálica AvantBox'],['cf-fgv-04.jpg','Gaveta metálica Cervino'],['cf-fgv-05.jpg','Lixeira embutida Liv'],['cf-fgv-06.jpg','Corrediça oculta Slowmotion'],['cf-fgv-07.jpg','Corrediça oculta UniHide'],['cf-fgv-08.jpg','Articulador Slow Multi'],['cf-fgv-09.jpg','Articulador Slow Multi'],['cf-fgv-10.jpg','Aeroflex'],['cf-fgv-11.jpg','Aeromax Slow'],['cf-fgv-12.jpg','Aeroplus'],['cf-fgv-13.jpg','SDS 800 Slow 3 portas'],['cf-fgv-14.jpg','SDS 800 Slow 3 portas'],['cf-fgv-15.jpg','SD 810 SlowPass para porta de passagem'],['cf-fgv-16.jpg','SD 810 SlowPass para porta de passagem'],['cf-fgv-17.jpg','SD 820 SlowHide para porta de passagem']],
@@ -557,6 +563,7 @@ dialog.ficha[open]::backdrop{animation:some .35s ease}
      prod:['MDF amadeirado','MDF unicolor','Padrões pedra','Fibra Mais (umidade)'],
      chaves:'mdf painel paineis chapa chapas amadeirado unicolor cor solida pedra fibra mais umidade resistente branco cru revestido',
      foto:'cf-foto-fibraplac.jpg',alt:'Cozinha planejada com painéis de MDF Fibraplac',
+     legenda:true,fotos:[['cf-foto-fibraplac.jpg','Cozinha planejada em MDF Fibraplac'],['cf-fibraplac-01.jpg','Cozinha com ilha em MDF azul e amadeirado'],['cf-fibraplac-02.jpg','Cozinha em MDF amadeirado'],['cf-fibraplac-03.jpg','Quarto com armários em MDF azul e amadeirado'],['cf-fibraplac-04.jpg','Sala com painéis amadeirados'],['cf-fibraplac-05.jpg','Quarto com cabeceira e painéis amadeirados'],['cf-fibraplac-06.jpg','Sala com painel e estante amadeirados'],['cf-fibraplac-07.jpg','Quarto com painel ripado'],['cf-fibraplac-08.jpg','Loja com estantes em MDF'],['cf-fibraplac-09.jpg','Banheiro revestido em MDF amadeirado'],['cf-fibraplac-10.jpg','Sala com rack amadeirado'],['cf-fibraplac-11.jpg','Sala com estante em padrão Carvalho Latino'],['cf-fibraplac-12.jpg','Quarto com móveis em MDF']],
      cats_pdf:[['Pasta de Padrões 2026','cat-fibraplac-pasta-de-padroes-2026.pdf','3,2 MB']]},
     {id:'karikal',nome:'Karikal',cat:'Laminados',cats:['Laminados'],logo:'cf-logo-karikal.png',lw:'50%',site:'https://karikal.com.br',
      desc:'Laminado decorativo de alta pressão, painéis KariBoard e KariPainel, painel ripado e MDF canaletado.',
